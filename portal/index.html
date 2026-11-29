@@ -31,13 +31,17 @@
   <script>
     var APP = 'https://script.google.com/macros/s/AKfycbzCmCXMAZ3unVDE242pwAGDqBrQdL5KyeSm6e0sLacYvnT9Tv17Yu_KTHNYJCvr0V1Cdw/exec';
     var r = new URLSearchParams(location.search).get('r');
-    var url = APP + (r ? '?r=' + encodeURIComponent(r) : '');
+    // authuser=0 stops Google sending people with several signed-in accounts to a broken /u/1/ address.
+    var url = APP + '?authuser=0' + (r ? '&r=' + encodeURIComponent(r) : '');
+    var test = new URLSearchParams(location.search).get('help') === '1';
     document.getElementById('app').src = url;
     document.getElementById('direct').href = url;
     // The app sends 'erp-ready' once it loads. If that doesn't arrive in 10 seconds, show the fallback.
     var ready = false;
-    window.addEventListener('message', function (e) { if (e.data === 'erp-ready') { ready = true; document.getElementById('help').style.display = 'none'; } });
+    window.addEventListener('message', function (e) { if (e.data === 'erp-ready') { ready = true; if (!test) document.getElementById('help').style.display = 'none'; } });
     setTimeout(function () { if (!ready) document.getElementById('help').style.display = 'block'; }, 10000);
+    // Test: add ?help=1 to the address to show the fallback card right away.
+    if (test) document.getElementById('help').style.display = 'block';
   </script>
 </body>
 </html>
