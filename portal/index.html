@@ -9,15 +9,35 @@
   /* Full-screen frame for the EDGE Referral app: no margins, no inner box, fills any screen. */
   html, body { margin: 0; height: 100%; background: #0D1738; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  /* Fallback shown only if the app doesn't load (usually several Google accounts in one browser). */
+  #help { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(92vw, 420px); box-sizing: border-box;
+    background: #fff; color: #0D1738; border-radius: 14px; padding: 16px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    font: 14px/1.45 Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; display: none; z-index: 5; }
+  #help b { display: block; font-size: 15px; margin-bottom: 4px; }
+  #help a { display: inline-block; margin-top: 10px; background: #42E496; color: #0D1738; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; }
+  #help button { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 20px; color: #6B7685; cursor: pointer; }
 </style>
 </head>
 <body>
   <!-- The EDGE Referral app. Referral links (?r=CODE) are passed through to it. -->
   <iframe id="app" title="Referral Program" allow="clipboard-write"></iframe>
+  <div id="help" role="alert">
+    <button type="button" aria-label="Close" onclick="this.parentNode.style.display='none'">×</button>
+    <b>Portal not loading?</b>
+    This usually happens when your browser is signed in to more than one Google account.
+    <br><a id="direct" href="#" target="_blank" rel="noopener">Open the portal directly</a>
+    <div style="margin-top:8px;color:#6B7685;font-size:12.5px">Still stuck? Open this page in an Incognito or private window.</div>
+  </div>
   <script>
     var APP = 'https://script.google.com/macros/s/AKfycbzCmCXMAZ3unVDE242pwAGDqBrQdL5KyeSm6e0sLacYvnT9Tv17Yu_KTHNYJCvr0V1Cdw/exec';
     var r = new URLSearchParams(location.search).get('r');
-    document.getElementById('app').src = APP + (r ? '?r=' + encodeURIComponent(r) : '');
+    var url = APP + (r ? '?r=' + encodeURIComponent(r) : '');
+    document.getElementById('app').src = url;
+    document.getElementById('direct').href = url;
+    // The app sends 'erp-ready' once it loads. If that doesn't arrive in 10 seconds, show the fallback.
+    var ready = false;
+    window.addEventListener('message', function (e) { if (e.data === 'erp-ready') { ready = true; document.getElementById('help').style.display = 'none'; } });
+    setTimeout(function () { if (!ready) document.getElementById('help').style.display = 'block'; }, 10000);
   </script>
 </body>
 </html>
