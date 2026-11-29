@@ -192,6 +192,17 @@ details p{margin:0 0 12px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
 td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.panel ol{padding-left:22px;margin:6px 0 10px}
+.guide details{padding:2px 0}
+.guide summary{font-size:16px}
+.guide .num{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--navy);font-weight:800;font-size:13px;margin-right:10px;flex:none}
+.guide summary span{display:flex;align-items:center}
+.msg{background:#F4F6FA;border-left:4px solid var(--teal);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin:8px 0}
+.copymsg{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer;color:var(--navy)}
+.guide td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:600px){.guide td:first-child{white-space:normal}}
+.howlink{margin-top:16px;background:none;border:0;color:var(--teal);font-weight:600;font-size:15px;cursor:pointer;padding:6px 0}
+.howlink:hover{text-decoration:underline}
 .note{background:rgba(66,228,150,.16);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
 .prog{display:grid;gap:12px;margin-top:6px}
 .prog div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -234,6 +245,7 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)}
     <div class="links">
       <button class="l" data-open="faqs">FAQs</button>
       <button class="l" data-open="payout">Payout calendar</button>
+      <button class="l" data-open="guide">How to use the portal</button>
       <button class="l" data-open="guidelines">Guidelines</button>
     </div>
   </nav>
@@ -300,6 +312,7 @@ td{padding:10px 12px;border-bottom:1px solid var(--line)}
       <div><b>They register and launch</b><span>Your referral signs up, gets trained before day one, and starts teaching with EDGE.</span></div>
       <div><b>You get paid twice</b><span><span data-t></span> at <span data-h1></span> teaching hours and <span data-t></span> at <span data-h2></span> hours in total, paid to your own payout account.</span></div>
     </div>
+    <button class="howlink" data-open="guide">New to the portal? See the step-by-step guide →</button>
   </section>
 
   <section class="sec" aria-labelledby="e">
@@ -389,6 +402,58 @@ const CONTENT = {
     <div class="note">Only hours completed within ${CFG.WINDOW_DAYS} days of the activation date count. Hours are validated with the payroll period in which the milestone is reached. If a payout date falls on a weekend or holiday, it’s released the next business day. Each payout also requires the referral to meet the reliability conditions (no missed lessons, no unexcused absences, no attendance or conduct breaches).</div>
     <div class="note">Payout dates for July to December 2027 will be posted here before June ends.</div>` },
 
+  guide: { title:'How to use the referral portal', sub:'Register, share your link, refer and track, in four steps.', html: `
+    <div class="guide">
+    <details><summary><span><i class="num">1</i>Register and sign in</span></summary>
+      <p style="color:inherit">First time:</p>
+      <ol><li>Open the <a href="${CFG.PORTAL}">referral portal</a> and choose <b>I have a tutor ID</b> or <b>No tutor ID</b>.</li>
+      <li>Enter your tutor ID, or your work email if you don’t have one, then tap <b>Continue</b>.</li>
+      <li>Enter your first and last name.</li>
+      <li>Create a 4 to 6 digit PIN, confirm it, then tap <b>Continue</b>.</li></ol>
+      <p style="color:inherit">After that, sign in with your tutor ID or email and your PIN. Keep your PIN private. Forgot it? Email ${CFG.CONTACT} to reset it.</p>
+    </details>
+    <details open><summary><span><i class="num">2</i>Share your referral link</span></summary>
+      <ol><li>Sign in and open <b>Refer a teacher</b>.</li>
+      <li>Under <b>Your referral link</b>, tap <b>Copy link</b>.</li>
+      <li>Paste it into Messenger, Viber, WhatsApp, your group chats or a post.</li>
+      <li>Your friend opens it, fills in a short form and taps <b>Register</b>. They’re credited to you automatically and show up under <b>My referrals</b>.</li></ol>
+      <p style="color:inherit">Message you can copy:</p>
+      <div class="msg" id="gMsg">I teach online with EDGE Tutor and I think you’d be great at it. Teach English or Math from home, with full training and support. Register through my link and the team will match you to the right role: [paste your link here]</div>
+      <button type="button" class="copymsg" id="gCopy">Copy message</button>
+      <ul style="margin-top:12px"><li>Send it directly to people who’d be a good fit. Personal messages work better than public posts.</li>
+      <li>For public posts, use the approved posts and photos from the EDGE Tutor Facebook page and add your link.</li>
+      <li>Your link never changes, so save it and reuse it.</li></ul>
+    </details>
+    <details><summary><span><i class="num">3</i>Submit a referral yourself</span></summary>
+      <ol><li>Sign in and go to <b>Refer a teacher</b>.</li>
+      <li>Choose an opening, or <b>Not sure</b> if you don’t know which fits.</li>
+      <li>Enter their name, email (twice) and mobile number, then tap <b>Submit referral</b>.</li></ol>
+      <ul><li>Get their permission first, and use the email they check every day.</li>
+      <li>One email, one referral. The first submission counts.</li>
+      <li>People already in our system can’t be referred.</li></ul>
+    </details>
+    <details><summary><span><i class="num">4</i>Check your referrals</span></summary>
+      <p style="color:inherit">Open <b>My referrals</b>. Statuses update once a day.</p>
+      <table><tbody>
+        <tr><td>Received</td><td>We’re adding them to our system, usually within 1 business day.</td></tr>
+        <tr><td>Under review</td><td>We’re confirming who referred them first.</td></tr>
+        <tr><td>Completing profile</td><td>They applied and need to finish their profile. A nudge from you helps.</td></tr>
+        <tr><td>Screening steps</td><td>Language, device or tech checks.</td></tr>
+        <tr><td>Being matched / Endorsed</td><td>They passed screening and are being placed with a client.</td></tr>
+        <tr><td>Launched</td><td>They’ve started teaching. Shown once our team verifies it.</td></tr>
+        <tr><td>Already in system</td><td>They’d applied before your referral, so it can’t be credited.</td></tr>
+        <tr><td>Closed</td><td>The application didn’t move forward.</td></tr>
+      </tbody></table>
+    </details>
+    <details><summary><span><i class="num">?</i>If something goes wrong</span></summary>
+      <ul><li><b>Portal won’t load or shows a Google Drive error:</b> your browser is signed in to more than one Google account. Tap <b>Open the portal directly</b> when it appears, or open the portal in an Incognito or private window.</li>
+      <li><b>Too many wrong PINs:</b> wait 15 minutes, or email ${CFG.CONTACT} to reset your PIN.</li>
+      <li><b>Signed out:</b> sessions end after 30 minutes without activity. Sign in again.</li>
+      <li><b>Friend says the link doesn’t work:</b> copy it again from the portal and resend the whole link.</li></ul>
+    </details>
+    </div>
+    <div class="note">Payout questions or disputes: open a ticket on the <a href="${CFG.DISCORD}" target="_blank" rel="noopener">EDGE Tutor Referral Support Discord</a>. Anything else: <a href="#" data-open="fara">talk to Fara</a>.</div>` },
+
   guidelines: { title:'Program guidelines', sub:'Refer for any open account and earn ₱4,000 per tutor.', html: `
     <h4>How to refer</h4><ul><li>Sign in to the referral portal and copy your personal link.</li><li>Share it with approved posts. Your friend registers through your link.</li><li>Track their status under My referrals.</li><li>Share your link early: the first application on record counts.</li></ul>
     <h4>Who can refer, and who to refer</h4><ul><li>Referrers: EDGE Core members and EDGE Tutors.</li><li>Referrals: qualified educators for Premium Adults, Premium Kids, Kids Core or Plus. Each program has its own requirements.</li></ul>
@@ -457,14 +522,22 @@ function openDlg(id){
   $('dlg').classList.add('open'); document.body.style.overflow = 'hidden';
   $('dlg').querySelector('.x').focus();
   if(id === 'fara') bindFara();
+  if(id === 'guide') bindGuide();
 }
 function closeDlg(){ $('dlg').classList.remove('open'); document.body.style.overflow = ''; if(lastFocus) lastFocus.focus(); }
 $('dlg').addEventListener('click', e => { if(e.target.id === 'dlg' || e.target.hasAttribute('data-close')) closeDlg(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('dlg').classList.contains('open')) closeDlg(); });
 document.addEventListener('click', e => {
-  const o = e.target.closest('[data-open]'); if(o){ openDlg(o.getAttribute('data-open')); return; }
+  const o = e.target.closest('[data-open]'); if(o){ e.preventDefault(); openDlg(o.getAttribute('data-open')); return; }
   const a = e.target.closest('[data-app]'); if(a){ e.preventDefault(); openApp(); }
 });
+
+function bindGuide(){
+  const b = $('gCopy'); if(!b) return;
+  b.onclick = () => { const t = $('gMsg').textContent;
+    const ok = () => { b.textContent = 'Copied!'; setTimeout(() => { b.textContent = 'Copy message'; }, 1800); };
+    try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch(e) {} };
+}
 
 /* Talk to Fara: posts to the referral app, which saves the message and emails the referral inbox */
 function bindFara(){
