@@ -21,10 +21,23 @@
 <body>
   <!-- The EDGE Referral app. Referral links (?r=CODE) are passed through to it. -->
   <iframe id="app" title="Referral Program" allow="clipboard-write"></iframe>
+  <div id="inapp" style="display:none;position:fixed;inset:0;z-index:10;background:#0D1738;color:#fff;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font:16px/1.5 Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+    <div style="max-width:420px;width:100%;text-align:center">
+      <div style="font-size:13px;letter-spacing:3px;font-weight:700;color:#42E496;margin-bottom:12px">EDGE TUTOR</div>
+      <h1 style="font-size:26px;line-height:1.25;margin:0 0 12px">Open this page in your browser</h1>
+      <p style="margin:0 0 20px;color:#C9D2E6">This app's built-in browser can't show our registration page. It only takes a second:</p>
+      <ol style="text-align:left;margin:0 0 22px;padding-left:22px;color:#E6ECF5">
+        <li>Tap <b>⋯</b> or the menu at the top right</li>
+        <li>Choose <b>Open in browser</b> (or <b>Open in Chrome / Safari</b>)</li>
+      </ol>
+      <button id="copyHere" type="button" style="width:100%;min-height:48px;border:0;border-radius:999px;background:#42E496;color:#0D1738;font-weight:700;font-size:16px;cursor:pointer">Copy link instead</button>
+      <button id="tryAnyway" type="button" style="margin-top:14px;background:none;border:0;color:#C9D2E6;text-decoration:underline;font-size:14px;cursor:pointer">Try loading it here anyway</button>
+    </div>
+  </div>
   <div id="help" role="alert">
     <button type="button" aria-label="Close" onclick="this.parentNode.style.display='none'">×</button>
-    <b>Portal not loading?</b>
-    This usually happens when your browser is signed in to more than one Google account.
+    <b id="helpTitle">Portal not loading?</b>
+    <span id="helpBody">This usually happens when your browser is signed in to more than one Google account.</span>
     <br><a id="direct" href="#" target="_blank" rel="noopener">Open the portal directly</a>
     <div style="margin-top:8px;color:#6B7685;font-size:12.5px">Still stuck? Open this page in an Incognito or private window.</div>
   </div>
@@ -34,14 +47,31 @@
     // authuser=0 stops Google sending people with several signed-in accounts to a broken /u/1/ address.
     var url = APP + '?authuser=0' + (r ? '&r=' + encodeURIComponent(r) : '');
     var test = new URLSearchParams(location.search).get('help') === '1';
-    document.getElementById('app').src = url;
+    var inApp = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|Viber|TikTok|Twitter|LinkedInApp|GSA\//i.test(navigator.userAgent || '');
+    if (!inApp) document.getElementById('app').src = url; // never start loading inside an in-app browser
     document.getElementById('direct').href = url;
     // The app sends 'erp-ready' once it loads. If that doesn't arrive in 10 seconds, show the fallback.
     var ready = false;
     window.addEventListener('message', function (e) { if (e.data === 'erp-ready') { ready = true; if (!test) document.getElementById('help').style.display = 'none'; } });
-    setTimeout(function () { if (!ready) document.getElementById('help').style.display = 'block'; }, 10000);
+    setTimeout(function () { if (!ready && !inApp) document.getElementById('help').style.display = 'block'; }, 10000);
     // Test: add ?help=1 to the address to show the fallback card right away.
     if (test) document.getElementById('help').style.display = 'block';
+    // In Facebook, Messenger, Instagram and similar in-app browsers the Google page won't load (it reloads in a loop),
+    // so show an "open in your browser" screen instead of loading it.
+    if (inApp) {
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('help').style.display = 'none';
+      document.getElementById('inapp').style.display = 'flex';
+      var here = location.href;
+      document.getElementById('copyHere').onclick = function () {
+        var b = this, done = function () { b.textContent = 'Link copied! Paste it in Chrome or Safari'; };
+        try { navigator.clipboard.writeText(here).then(done, function () { prompt('Copy this link:', here); }); } catch (e) { prompt('Copy this link:', here); }
+      };
+      document.getElementById('tryAnyway').onclick = function () {
+        document.getElementById('inapp').style.display = 'none';
+        var f = document.getElementById('app'); f.style.display = 'block'; f.src = url;
+      };
+    }
   </script>
 </body>
 </html>
